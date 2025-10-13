@@ -15,6 +15,8 @@ class Help:
         #root.configure(bg="teal")
         self.root.title("Help Desk")
 
+        self.root.resizable(False,False)
+
         self.text=""
 
 

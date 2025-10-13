@@ -454,6 +454,7 @@ class Student:
         selected_date = datetime.strptime(self.var_dob.get(), "%m/%d/%y")
         current_date = datetime.now()
         
+        
 
         if self.var_stream.get()=="Select Stream" or self.var_dep.get()=="Select Department" or self.var_dep.get()=="Select Stream First" or self.var_semester.get()=="Select Semester" or self.var_course.get()=="Select Course" or self.var_std_name.get()=="" or self.var_std_id.get()=="" or self.var_div.get()=="Select Division" or self.var_roll.get()=="" or self.var_gender.get()=="Select Gender" or self.var_dob.get()=="" or self.var_email.get()=="" or self.var_phone.get()==""  or self.var_address.get()=="" or self.var_teacher.get()=="" or self.var_radio.get()=="":
             messagebox.showerror("Error","All fields are Required",parent=self.root)

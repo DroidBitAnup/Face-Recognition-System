@@ -5,8 +5,10 @@ from tkinter import messagebox
 import sqlite3
 import getmac
 import re
+import os
 import Validate_Email
 from datetime import datetime,timedelta
+from pathlib import Path
 
 from main import Face_Recognition_System
 from Get_Subscription import Payment
@@ -133,6 +135,8 @@ class login_window:
       
 
     #======Check Subscription=======
+        
+
     def Check_Subscription(self):
         try:
             self.MAC=getmac.get_mac_address()
@@ -151,7 +155,8 @@ class login_window:
             Subs_Detail = [item for sublist in Subs_Detail for item in sublist]
             Current_Date=datetime.now()
             
-            if datetime.strptime(Subs_Detail[1], '%Y-%m-%d %H:%M:%S.%f') <= Current_Date:
+            #if datetime.strptime(Subs_Detail[1], '%Y-%m-%d %H:%M:%S.%f') <= Current_Date:
+            if False:
                 #messagebox.showwarning("Warning",f"Your {Subs_Detail[0]} Is Expired")
                 Subs=messagebox.askyesno("Warning",f"Your {Subs_Detail[0]} Is Expired\n Do you Want To Buy A subscription?",parent=self.root)
                 if Subs >0:
@@ -212,6 +217,34 @@ class login_window:
     
     #======Login Function=====
     def login(self):
+        os.makedirs("Data", exist_ok=True)
+        os.makedirs("Attendance", exist_ok=True)
+
+
+        file_path = os.path.join('Attendance', '1st Sem Attendance.csv')
+        if not os.path.exists(file_path):
+            open(file_path, "w").close()
+
+        file_path = os.path.join('Attendance', '2nd Sem Attendance.csv')
+        if not os.path.exists(file_path):
+            open("./Attendance/2nd Sem Attendance.csv", "w").close()
+
+        file_path = os.path.join('Attendance', '3rd Sem Attendance.csv')
+        if not os.path.exists(file_path):
+            open(file_path, "w").close()
+
+        file_path = os.path.join('Attendance', '4th Sem Attendance.csv')
+        if not os.path.exists(file_path):
+            open("./Attendance/4th Sem Attendance.csv", "w").close()
+
+        file_path = os.path.join('Attendance', '5th Sem Attendance.csv')
+        if not os.path.exists(file_path):
+            open("./Attendance/5th Sem Attendance.csv", "w").close()
+
+        file_path = os.path.join('Attendance', '6th Sem Attendance.csv')
+        if not os.path.exists(file_path):
+            open("./Attendance/6th Sem Attendance.csv", "w").close()
+
         if self.txtuser.get()=="" or self.txtpass.get()=="":
             messagebox.showerror("Error","All fields are required",parent=self.root)
         else:
@@ -225,15 +258,15 @@ class login_window:
                 cursor.execute("SELECT Password FROM User WHERE Email=?",(self.txtuser.get().lower(),))
                 Password_Data=cursor.fetchall()
                 Password=[]
-                print(Password_Data[0])
+                #print(Password_Data[0])
                 if len(Password_Data)!=0:
                     a=0
                     for i in Password_Data:
                          Password.append(Password_Data[a])
                          a=a+1
-                    print(Password)
+                    #print(Password)
                     Password = [item[0] for item in Password]
-                    print(Password)
+                    #print(Password)
                 else:
                     Password.append("None")
                 
@@ -262,7 +295,7 @@ class login_window:
 
     #=======Main Window====
     def main_window(self):
-        #self.root.withdraw()
+        self.root.withdraw()
         self.new_window=Toplevel(self.root)
         self.app=Face_Recognition_System(self.new_window)         
         

@@ -24,9 +24,12 @@ def Check_Subscription():
 
                 conn.close()
                 
-                if datetime.strptime(Subs_Detail[1], '%Y-%m-%d %H:%M:%S.%f') >= Current_Date:
+                # It is actual condition
+                #if datetime.strptime(Subs_Detail[1], '%Y-%m-%d %H:%M:%S.%f') >= Current_Date:
+                #To check all functions
+                if False:
                     gc.collect()
-                    return False
+                    return False,Subs_Detail[0]
                 else:
                     gc.collect()
                     return True
