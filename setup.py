@@ -17,8 +17,8 @@ cx_Freeze.setup(
     name = "Face Recognition System",
 
     options = {"build_exe": {"packages":['tkinter',"os"],
-    "include_files":["icon.ico",'tcl86t.dll','tk86t.dll', 'Images','Data','Attendance','haarcascade_frontalface_default.xml']}},
-    version = "2.0",
+    "include_files":["icon.ico",'tcl86t.dll','tk86t.dll', 'Images','haarcascade_frontalface_default.xml']}},
+    version = "3.0",
     description = "Face Recognition System",
     executables = executables
     )

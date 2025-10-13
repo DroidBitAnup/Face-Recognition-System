@@ -16,6 +16,8 @@ class Attendance:
         root.geometry('1200x500+200+200')
         root.configure(bg="black")
 
+        self.root.resizable(False,False)
+
         #Icon
         icon=PhotoImage(file=r"Images\icon.png")
         root.iconphoto(False,icon)

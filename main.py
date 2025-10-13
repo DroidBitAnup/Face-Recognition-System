@@ -13,6 +13,7 @@ from developer import Developer
 from Attendance import Attendance
 from Get_Subscription import Payment
 import Check_Subscription
+from About_US import AboutApp
 
 
 class Face_Recognition_System:
@@ -129,15 +130,15 @@ class Face_Recognition_System:
         b1_1.place(x=500,y=550,width=220,height=40)
         
 
-        #-----Developer button-----
-        Developer=Image.open(r"Images\Developer.jpg")
-        Developer=Developer.resize((220,220))
-        self.DeveloperIMG=ImageTk.PhotoImage(Developer)
+        #-----AboutUS button-----
+        AboutUS=Image.open(r"Images\Developer.jpg")
+        AboutUS=AboutUS.resize((220,220))
+        self.AboutUSIMG=ImageTk.PhotoImage(AboutUS)
 
-        Developer_Button=Button(bg_img,image=self.DeveloperIMG,command=self.Developer,cursor="hand2")
+        Developer_Button=Button(bg_img,image=self.AboutUSIMG,command=self.AboutUS,cursor="hand2")
         Developer_Button.place(x=800,y=350,width=220,height=220)
 
-        Developer_Button_Text=Button(bg_img,text="Developers",command=self.Developer,cursor="hand2",font=("times new roman",20,"bold"),bg="white",fg="blue")
+        Developer_Button_Text=Button(bg_img,text="About Us",command=self.AboutUS,cursor="hand2",font=("times new roman",20,"bold"),bg="white",fg="blue")
         Developer_Button_Text.place(x=800,y=550,width=220,height=40)
 
         #-----exit button-----
@@ -217,10 +218,10 @@ class Face_Recognition_System:
                 self.app=Help(self.new_window)
 
 
-    def Developer(self):
+    def AboutUS(self):
                 #self.root.withdraw()
                 self.new_window=Toplevel(self.root)
-                self.app=Developer(self.new_window) 
+                self.app=AboutApp(self.new_window) 
                      
 
        

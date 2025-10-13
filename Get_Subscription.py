@@ -16,6 +16,8 @@ class Payment():
         self.root.title("Get Subscription")
         self.root.geometry("905x650+500+100")
 
+        self.root.resizable(False,False)
+
 
         #Icon
         icon=PhotoImage(file=r"Images\icon.png")
