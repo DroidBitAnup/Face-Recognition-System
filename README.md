@@ -1,4 +1,6 @@
 # Face-Recognition-System
+## Preview screenshots of the software using the drive link
+    https://drive.google.com/drive/folders/1xIyOVIQ1xuljXBUu52YoM_H8tBVb36an?usp=sharing
 
 # Overview
 The Face Recognition Attendance System is a desktop application that automates attendance marking using facial recognition technology.
@@ -16,14 +18,10 @@ Automatically identifies users through webcam-based facial recognition using adv
 Attendance is marked instantly when a registered user’s face is detected.
 
 ## Subscription System:
-Users must activate their account through a subscription process. Currently, payment integration is replaced with OTP-based verification (sent via email or mobile).
+Users must activate their account through a subscription process. Currently, payment integration is replaced with OTP-based verification sent via mobile.
 
 ## Admin Dashboard:
 Admins can manage users, view attendance logs, register new faces, and control access permissions.
 
 ## Secure Local Storage:
-Attendance records are stored securely in a local database (MySQL or SQLite).
-
-## Excel Report Generation (Optional):
-Export attendance data to Excel or CSV format for analysis or record-keeping.
-
+Attendance records are stored securely in a local database SQLite.
